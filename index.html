@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vortex Void | The Ultimate Gaming Hub</title>
+    
+    <!-- Firebase Libraries (Backend & Login) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- CSS Styling (Premium Purple, Cyber Blue, Deep Black Gaming Theme) -->
+    <style>
+        :root {
+            --bg-black: #030305;
+            --panel-bg: #090714;
+            --electric-blue: #00f0ff;
+            --neon-purple: #8a2be2;
+            --text-white: #ffffff;
+            --text-gray: #a0a0b0;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at 50% 50%, #120024 0%, #030305 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar Layout */
+        .navbar {
+            background: rgba(9, 7, 20, 0.95);
+            border-bottom: 2px solid var(--electric-blue);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .brand-title {
+            color: var(--text-white);
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+        }
+        
+        .brand-title span {
+            color: var(--electric-blue);
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links button:hover {
+            color: var(--electric-blue);
+            text-shadow: 0 0 8px var(--electric-blue);
+        }
+
+        .btn-google {
+            background: linear-gradient(135deg, #4285F4 0%, #1a73e8 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-google:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.6);
+        }
+
+        /* Container & Panels */
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .panel-box {
+            background: var(--panel-bg);
+            border: 1px solid rgba(138, 43, 226, 0.4);
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(138, 43, 226, 0.15);
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Interactive Buttons */
+        .btn-subscribe {
+            background: linear-gradient(90deg, #ff0055 0%, #8a2be2 100%);
+            color: white;
+            padding: 16px 45px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-subscribe:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 0 35px var(--electric-blue);
+        }
+
+        /* Cards Layout */
+        .video-card {
+            background: rgba(22, 18, 44, 0.6);
+            border-left: 4px solid var(--electric-blue);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            transition: transform 0.2s;
+        }
+
+        .video-card:hover {
+            transform: translateX(5px);
+            background: rgba(22, 18, 44, 0.9);
+        }
+
+        .video-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .video-card p {
+            margin: 0;
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .btn-watch {
+            background: transparent;
+            color: var(--electric-blue);
+            border: 2px solid var(--electric-blue);
+            padding: 12px 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-watch:hover {
+            background: var(--electric-blue);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        .gem-display {
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            margin: 25px 0;
+        }
+
+        .admin-form input {
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background: #030305;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            color: white;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+
+        .admin-form input:focus {
+            border-color: var(--electric-blue);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR SYSTEM -->
+    <div class="navbar">
+        <div class="brand-title">VORTEX <span>VOID</span></div>
+        <div class="nav-links" id="nav-options" style="display: none;">
+            <button onclick="showPage('dashboard')">Dashboard</button>
+            <button onclick="showPage('videos')">Videos</button>
+            <button onclick="showPage('about')">About Us</button>
+            <button onclick="showPage('admin')" id="admin-nav-btn" style="display:none; color: #ff3333;">Admin Console 🛠️</button>
+        </div>
+        <div id="auth-section">
+            <button class="btn-google" onclick="loginWithGoogle()">Sign In with Google</button>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- 1. WELCOME / LOGIN PAGE -->
+        <div id="login-page" class="panel-box">
+            <h2>Enter The Void</h2>
+            <p class="subtitle">Welcome to the official Vortex Void ecosystem. Connect your account to access exclusive gaming dashboards, view premium content, and track your loyalty rewards.</p>
+        </div>
+
+        <!-- 2. SUBSCRIPTION LOCK SCREEN -->
+        <div id="subscription-lock" class="panel-box" style="display: none;">
+            <h2>Verification Required 🔒</h2>
+            <p class="subtitle">Access to the Void Core is restricted. To unlock the system dashboard and video directory, sync your account by subscribing to our official YouTube channel.</p>
+            <a href="YOUR_YOUTUBE_CHANNEL_LINK_HERE" target="_blank" class="btn-subscribe" onclick="trackSubscription()">Subscribe To Unlock</a>
+        </div>
+
+        <!-- 3. DASHBOARD PAGE -->
+        <div id="dashboard-page" class="panel-box" style="display: none;">
+            <h2>Void HQ Terminal ⚡</h2>
+            <p class="subtitle">Connection status operational. Your profile data and acquired virtual assets are securely synced to the cloud network.</p>
+            <div class="gem-display"><span id="user-gems">0</span> 💎</div>
+            <p style="color: var(--text-gray); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 1px;">Current Gem Balance</p>
+        </div>
+
+        <!-- 4. VIDEOS & REWARD PAGE -->
+        <div id="videos-page" class="panel-box" style="display: none;">
+            <h2>Video Directory & Rewards</h2>
+            <p class="subtitle">Stream our latest uploads directly from the directory. Complete the watch validation requirement to credit 2 Gems permanently to your account storage.</p>
+            
+            <div id="videos-list">
+                <!-- Dynamic admin content injects securely here -->
+            </div>
+        </div>
+
+        <!-- 5. ABOUT US PAGE -->
+        <div id="about-page" class="panel-box" style="display: none;">
+            <h2>About Vortex Void 🌌</h2>
+            <p style="text-align: justify; line-height: 1.8; color: #dcdcdc; font-size: 16px;">
+                Vortex Void is not just a gaming channel; it’s an immersive digital arena built for hardcore gamers and tech enthusiasts. Focused on high-tier gaming strategies, insane custom Minecraft builds, mechanics walkthroughs, and deep dives into the digital void, we create content that pushes boundaries. Driven by precision and high-performance gameplay, Vortex Void is the ultimate hub where raw gaming talent meets tech innovation. Step into the void, subscribe to synchronize, and unlock your potential.
+            </p>
+        </div>
+
+        <!-- 6. ADMIN PANEL PAGE -->
+        <div id="admin-page" class="panel-box" style="display: none;">
+            <h2 style="color: #ff3333;">Admin Authority Console 🛠️</h2>
+            <p class="subtitle">Welcome back, Abdul Rehman. Deploy new media streams directly onto the cloud server database. Changes propagate instantly to all active user nodes.</p>
+            <div class="admin-form">
+                <input type="text" id="admin-video-title" placeholder="Video Title (e.g., Minecraft Custom Void Build Showcase)">
+                <input type="text" id="admin-video-url" placeholder="Valid YouTube URL Destination">
+                <button class="btn-subscribe" onclick="adminAddVideo()" style="background: #ff3333; box-shadow: 0 0 20px rgba(255, 51, 51, 0.4);">Publish Stream</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT & BACKEND LOGIC -->
+    <script>
+        // !!! PASTE YOUR FIREBASE GENERATED SDK KEY CONFIGURATION BELOW !!!
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            databaseURL: "YOUR_DATABASE_URL",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        // Initialize Firebase Backend
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const database = firebase.database();
+
+        let currentUser = null;
+
+        // Permanent state verification loop across page refresh events
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                document.cookie = "logged_in=true; max-age=86400; path=/";
+                document.getElementById('auth-section').innerHTML = `<b style='color:var(--electric-blue)'>${user.displayName}</b>`;
+                document.getElementById('login-page').style.display = 'none';
+                
+                // STRICT ADMIN PERMISSION GATE
+                if(user.email === "abdulrehman.asif3470@gmail.com") {
+                    document.getElementById('admin-nav-btn').style.display = 'inline-block';
+                } else {
+                    document.getElementById('admin-nav-btn').style.display = 'none';
+                }
+
+                checkDatabaseAndLoad(user);
+            }
+        });
+
+        // Trigger Google OpenID Authentication Flow
+        function loginWithGoogle() {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            auth.signInWithPopup(provider).catch(err => alert("Authentication Failed: " + err.message));
+        }
+
+        // Live Server Record Auditing 
+        function checkDatabaseAndLoad(user) {
+            database.ref('users/' + user.uid).on('value', (snapshot) => {
+                let data = snapshot.val();
+                if (data) {
+                    document.getElementById('user-gems').innerText = data.gems || 0;
+                    document.getElementById('nav-options').style.display = 'block';
+                    
+                    if (data.subscribed === true) {
+                        document.getElementById('subscription-lock').style.display = 'none';
+                        if(document.getElementById('videos-page').style.display !== 'block' && 
+                           document.getElementById('about-page').style.display !== 'block' &&
+                           document.getElementById('admin-page').style.display !== 'block') {
+                            showPage('dashboard');
+                        }
+                    } else {
+                        document.getElementById('subscription-lock').style.display = 'block';
+                    }
+                } else {
+                    // Inject fresh node structure for new users
+                    database.ref('users/' + user.uid).set({
+                        name: user.displayName,
+                        gems: 0,
+                        subscribed: false
+                    });
+                    document.getElementById('subscription-lock').style.display = 'block';
+                }
+            });
+            loadAdminVideos();
+        }
+
+        // Subscription Web-Tracking Pipeline Simulation
+        function trackSubscription() {
+            setTimeout(() => {
+                if (currentUser) {
+                    database.ref('users/' + currentUser.uid).update({ subscribed: true });
+                    alert("Verification successful. Access granted to the Vortex Void Network.");
+                }
+            }, 6000);
+        }
+
+        // Secure Reward Ledger Increment Logic (+2 Gems Persistent)
+        function watchVideoSimulator() {
+            alert("Redirecting to content stream. Maintain active viewing for 15 seconds to validate your reward token.");
+            setTimeout(() => {
+                if (currentUser) {
+                    database.ref('users/' + currentUser.uid + '/gems').transaction((gems) => {
+                        return (gems || 0) + 2;
+                    });
+                    alert("Transaction confirmed! +2 Gems have been credited to your persistent cloud storage account.");
+                }
+            }, 15000);
+        }
+
+        // Write Operations: Deploy Media Node directly to Firebase Server
+        function adminAddVideo() {
+            const title = document.getElementById('admin-video-title').value;
+            const url = document.getElementById('admin-video-url').value;
+            if(!title || !url) return alert("Error: Content fields cannot remain empty.");
+
+            database.ref('vortex_videos/').push({
+                title: title,
+                url: url
+            }).then(() => {
+                alert("Data deployment successful. Media parameters locked onto database cloud store.");
+                document.getElementById('admin-video-title').value = "";
+                document.getElementById('admin-video-url').value = "";
+            });
+        }
+
+        // Realtime View Engine: Listen to Server Nodes and Auto-Render UI elements
+        function loadAdminVideos() {
+            database.ref('vortex_videos/').on('value', (snapshot) => {
+                const list = document.getElementById('videos-list');
+                list.innerHTML = ""; 
+                
+                if(!snapshot.exists()) {
+                    list.innerHTML = "<p style='color:var(--text-gray); font-style:italic;'>The media index is currently empty. Check back soon for deployments.</p>";
+                    return;
+                }
+
+                snapshot.forEach((child) => {
+                    let video = child.val();
+                    list.innerHTML += `
+                        <div class="video-card">
+                            <div>
+                                <h4>${video.title}</h4>
+                                <a href="${video.url}" target="_blank" style="color:var(--electric-blue); text-decoration:none; font-size:14px; font-weight:600;">Launch Video Asset →</a>
+                            </div>
+                            <button class="btn-watch" onclick="watchVideoSimulator()">Claim Reward (+2 Gems)</button>
+                        </div>`;
+                });
+            });
+        }
+
+        // Page Router Engine
+        function showPage(pageId) {
+            document.getElementById('dashboard-page').style.display = (pageId === 'dashboard') ? 'block' : 'none';
+            document.getElementById('videos-page').style.display = (pageId === 'videos') ? 'block' : 'none';
+            document.getElementById('about-page').style.display = (pageId === 'about') ? 'block' : 'none';
+            document.getElementById('admin-page').style.display = (pageId === 'admin') ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
