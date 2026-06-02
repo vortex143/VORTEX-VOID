@@ -5,12 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vortex Void | The Ultimate Gaming Hub</title>
     
-    <!-- Firebase Libraries (Backend & Login) -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
-    <!-- CSS Styling (Premium Purple, Cyber Blue, Deep Black Gaming Theme) -->
     <style>
         :root {
             --bg-black: #030305;
@@ -24,7 +18,7 @@
         body {
             background-color: var(--bg-black);
             color: var(--text-white);
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', Roboto, sans-serif;
             margin: 0;
             padding: 0;
             background-image: radial-gradient(circle at 50% 50%, #120024 0%, #030305 100%);
@@ -73,8 +67,8 @@
             text-shadow: 0 0 8px var(--electric-blue);
         }
 
-        .btn-google {
-            background: linear-gradient(135deg, #4285F4 0%, #1a73e8 100%);
+        .btn-signin {
+            background: linear-gradient(135deg, #8a2be2 0%, #4a00e0 100%);
             color: white;
             border: none;
             padding: 12px 24px;
@@ -82,13 +76,13 @@
             cursor: pointer;
             font-weight: 700;
             letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
             transition: transform 0.2s;
         }
 
-        .btn-google:hover {
+        .btn-signin:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(66, 133, 244, 0.6);
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.6);
         }
 
         /* Container & Panels */
@@ -105,7 +99,6 @@
             border-radius: 16px;
             box-shadow: 0 10px 40px rgba(138, 43, 226, 0.15);
             text-align: center;
-            backdrop-filter: blur(5px);
         }
 
         h2 {
@@ -123,7 +116,6 @@
             margin-bottom: 30px;
         }
 
-        /* Interactive Buttons */
         .btn-subscribe {
             background: linear-gradient(90deg, #ff0055 0%, #8a2be2 100%);
             color: white;
@@ -158,24 +150,6 @@
             justify-content: space-between;
             align-items: center;
             text-align: left;
-            transition: transform 0.2s;
-        }
-
-        .video-card:hover {
-            transform: translateX(5px);
-            background: rgba(22, 18, 44, 0.9);
-        }
-
-        .video-card h4 {
-            margin: 0 0 8px 0;
-            font-size: 18px;
-            letter-spacing: 0.5px;
-        }
-
-        .video-card p {
-            margin: 0;
-            color: var(--text-gray);
-            font-size: 14px;
         }
 
         .btn-watch {
@@ -195,7 +169,6 @@
         .btn-watch:hover {
             background: var(--electric-blue);
             color: #000;
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
         }
 
         .gem-display {
@@ -206,20 +179,22 @@
             margin: 25px 0;
         }
 
-        .admin-form input {
-            width: 100%;
+        /* Forms styling */
+        .login-form input, .admin-form input {
+            width: 80%;
+            max-width: 400px;
             padding: 14px;
-            margin: 12px 0;
+            margin: 10px auto;
             background: #030305;
             border: 1px solid rgba(0, 240, 255, 0.3);
             color: white;
             border-radius: 6px;
+            display: block;
             box-sizing: border-box;
             font-size: 15px;
-            transition: border 0.3s;
         }
-
-        .admin-form input:focus {
+        
+        .login-form input:focus, .admin-form input:focus {
             border-color: var(--electric-blue);
             outline: none;
         }
@@ -237,29 +212,35 @@
             <button onclick="showPage('admin')" id="admin-nav-btn" style="display:none; color: #ff3333;">Admin Console 🛠️</button>
         </div>
         <div id="auth-section">
-            <button class="btn-google" onclick="loginWithGoogle()">Sign In with Google</button>
+            <button class="btn-signin" id="main-login-btn" onclick="openLoginPrompt()">Sign In / Sync Profile</button>
         </div>
     </div>
 
     <div class="container">
         
-        <!-- 1. WELCOME / LOGIN PAGE -->
+        <!-- 1. LOGIN PROMPT POPUP / PAGE -->
         <div id="login-page" class="panel-box">
             <h2>Enter The Void</h2>
-            <p class="subtitle">Welcome to the official Vortex Void ecosystem. Connect your account to access exclusive gaming dashboards, view premium content, and track your loyalty rewards.</p>
+            <p class="subtitle">Welcome to the official Vortex Void ecosystem. Enter your gaming profile details below. If you are the owner, input your secure admin credentials.</p>
+            <div class="login-form">
+                <input type="email" id="user-email" placeholder="Enter Username or Email (e.g., gamer123)">
+                <input type="password" id="user-pass" placeholder="Password (Optional for users, required for Admin)">
+                <button class="btn-subscribe" onclick="processLogin()">Launch Terminal</button>
+            </div>
         </div>
 
         <!-- 2. SUBSCRIPTION LOCK SCREEN -->
         <div id="subscription-lock" class="panel-box" style="display: none;">
             <h2>Verification Required 🔒</h2>
             <p class="subtitle">Access to the Void Core is restricted. To unlock the system dashboard and video directory, sync your account by subscribing to our official YouTube channel.</p>
-            <a href="YOUR_YOUTUBE_CHANNEL_LINK_HERE" target="_blank" class="btn-subscribe" onclick="trackSubscription()">Subscribe To Unlock</a>
+            <!-- Apnay YouTube channel ka link yahan href mein dalian -->
+            <a href="https://youtube.com" target="_blank" class="btn-subscribe" onclick="trackSubscription()">Subscribe To Unlock</a>
         </div>
 
         <!-- 3. DASHBOARD PAGE -->
         <div id="dashboard-page" class="panel-box" style="display: none;">
             <h2>Void HQ Terminal ⚡</h2>
-            <p class="subtitle">Connection status operational. Your profile data and acquired virtual assets are securely synced to the cloud network.</p>
+            <p class="subtitle">Connection status operational. Your profile data and acquired virtual assets are securely synced to the local cloud sync matrix.</p>
             <div class="gem-display"><span id="user-gems">0</span> 💎</div>
             <p style="color: var(--text-gray); font-weight: 600; text-transform: uppercase; font-size: 12px; letter-spacing: 1px;">Current Gem Balance</p>
         </div>
@@ -270,7 +251,7 @@
             <p class="subtitle">Stream our latest uploads directly from the directory. Complete the watch validation requirement to credit 2 Gems permanently to your account storage.</p>
             
             <div id="videos-list">
-                <!-- Dynamic admin content injects securely here -->
+                <!-- Admin dynamic content loops securely here -->
             </div>
         </div>
 
@@ -285,7 +266,7 @@
         <!-- 6. ADMIN PANEL PAGE -->
         <div id="admin-page" class="panel-box" style="display: none;">
             <h2 style="color: #ff3333;">Admin Authority Console 🛠️</h2>
-            <p class="subtitle">Welcome back, Abdul Rehman. Deploy new media streams directly onto the cloud server database. Changes propagate instantly to all active user nodes.</p>
+            <p class="subtitle">Welcome back, Abdul Rehman. Deploy new media streams directly onto the local web database storage. Changes propagate instantly to the stream panel.</p>
             <div class="admin-form">
                 <input type="text" id="admin-video-title" placeholder="Video Title (e.g., Minecraft Custom Void Build Showcase)">
                 <input type="text" id="admin-video-url" placeholder="Valid YouTube URL Destination">
@@ -295,147 +276,154 @@
 
     </div>
 
-    <!-- JAVASCRIPT & BACKEND LOGIC -->
+    <!-- JAVASCRIPT LOCALBACKEND ENGINE -->
     <script>
-        // !!! PASTE YOUR FIREBASE GENERATED SDK KEY CONFIGURATION BELOW !!!
-        const firebaseConfig = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_AUTH_DOMAIN",
-            databaseURL: "YOUR_DATABASE_URL",
-            projectId: "YOUR_PROJECT_ID",
-            storageBucket: "YOUR_STORAGE_BUCKET",
-            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-            appId: "YOUR_APP_ID"
+        // Memory states kept safe inside user browser localStorage
+        let sessionUser = localStorage.getItem('vortex_session_user') || null;
+        let isDefaultAdmin = false;
+
+        // Auto Load check on page refresh
+        window.onload = function() {
+            if (sessionUser) {
+                document.cookie = "logged_in=true; max-age=86400; path=/";
+                applyUserSessionUI(sessionUser);
+            }
         };
 
-        // Initialize Firebase Backend
-        firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-        const database = firebase.database();
+        // Custom Login core system
+        function processLogin() {
+            const emailInput = document.getElementById('user-email').value.trim();
+            const passInput = document.getElementById('user-pass').value.trim();
 
-        let currentUser = null;
-
-        // Permanent state verification loop across page refresh events
-        auth.onAuthStateChanged((user) => {
-            if (user) {
-                currentUser = user;
-                document.cookie = "logged_in=true; max-age=86400; path=/";
-                document.getElementById('auth-section').innerHTML = `<b style='color:var(--electric-blue)'>${user.displayName}</b>`;
-                document.getElementById('login-page').style.display = 'none';
-                
-                // STRICT ADMIN PERMISSION GATE
-                if(user.email === "abdulrehman.asif3470@gmail.com") {
-                    document.getElementById('admin-nav-btn').style.display = 'inline-block';
-                } else {
-                    document.getElementById('admin-nav-btn').style.display = 'none';
-                }
-
-                checkDatabaseAndLoad(user);
+            if(!emailInput) {
+                alert("Please enter a username or email to continue.");
+                return;
             }
-        });
 
-        // Trigger Google OpenID Authentication Flow
-        function loginWithGoogle() {
-            const provider = new firebase.auth.GoogleAuthProvider();
-            auth.signInWithPopup(provider).catch(err => alert("Authentication Failed: " + err.message));
+            // STRICT ADMIN VALIDATION LOOKUP
+            if(emailInput === "abdulrehman.asif3470@gmail.com" && passInput === "VOID123") {
+                isDefaultAdmin = true;
+                sessionUser = "Abdul Rehman (Admin)";
+                localStorage.setItem('vortex_is_admin', 'true');
+            } else {
+                isDefaultAdmin = false;
+                sessionUser = emailInput.split('@')[0]; // simple name layout
+                localStorage.setItem('vortex_is_admin', 'false');
+            }
+
+            localStorage.setItem('vortex_session_user', sessionUser);
+            
+            // Set session cookies
+            document.cookie = "logged_in=true; max-age=86400; path=/";
+            
+            applyUserSessionUI(sessionUser);
         }
 
-        // Live Server Record Auditing 
-        function checkDatabaseAndLoad(user) {
-            database.ref('users/' + user.uid).on('value', (snapshot) => {
-                let data = snapshot.val();
-                if (data) {
-                    document.getElementById('user-gems').innerText = data.gems || 0;
-                    document.getElementById('nav-options').style.display = 'block';
-                    
-                    if (data.subscribed === true) {
-                        document.getElementById('subscription-lock').style.display = 'none';
-                        if(document.getElementById('videos-page').style.display !== 'block' && 
-                           document.getElementById('about-page').style.display !== 'block' &&
-                           document.getElementById('admin-page').style.display !== 'block') {
-                            showPage('dashboard');
-                        }
-                    } else {
-                        document.getElementById('subscription-lock').style.display = 'block';
-                    }
-                } else {
-                    // Inject fresh node structure for new users
-                    database.ref('users/' + user.uid).set({
-                        name: user.displayName,
-                        gems: 0,
-                        subscribed: false
-                    });
-                    document.getElementById('subscription-lock').style.display = 'block';
-                }
-            });
-            loadAdminVideos();
+        function applyUserSessionUI(username) {
+            document.getElementById('auth-section').innerHTML = `<b style='color:var(--electric-blue)'>${username}</b>`;
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('nav-options').style.display = 'block';
+
+            // Toggle Admin Button visibility securely
+            const checkAdminState = localStorage.getItem('vortex_is_admin');
+            if(checkAdminState === 'true') {
+                document.getElementById('admin-nav-btn').style.display = 'inline-block';
+            } else {
+                document.getElementById('admin-nav-btn').style.display = 'none';
+            }
+
+            // Verify user database node locally
+            let userGems = localStorage.getItem('vortex_gems_' + username);
+            if(userGems === null) {
+                localStorage.setItem('vortex_gems_' + username, '0');
+                localStorage.setItem('vortex_subbed_' + username, 'false');
+            }
+
+            // Check if subscription wall is unlocked
+            let isSubbed = localStorage.getItem('vortex_subbed_' + username);
+            if(isSubbed === 'true' || checkAdminState === 'true') {
+                document.getElementById('subscription-lock').style.display = 'none';
+                showPage('dashboard');
+            } else {
+                document.getElementById('subscription-lock').style.display = 'block';
+            }
+
+            document.getElementById('user-gems').innerText = localStorage.getItem('vortex_gems_' + username) || 0;
+            loadStoredVideos();
         }
 
-        // Subscription Web-Tracking Pipeline Simulation
+        // Web Sub tracking loop simulator
         function trackSubscription() {
+            alert("Redirecting to the Vortex Void channel. System verification loop will unlock dashboard layout in 6 seconds.");
             setTimeout(() => {
-                if (currentUser) {
-                    database.ref('users/' + currentUser.uid).update({ subscribed: true });
-                    alert("Verification successful. Access granted to the Vortex Void Network.");
+                if (sessionUser) {
+                    localStorage.setItem('vortex_subbed_' + sessionUser, 'true');
+                    document.getElementById('subscription-lock').style.display = 'none';
+                    showPage('dashboard');
                 }
             }, 6000);
         }
 
-        // Secure Reward Ledger Increment Logic (+2 Gems Persistent)
+        // Watch verification module (+2 Gems loop safe on refresh)
         function watchVideoSimulator() {
-            alert("Redirecting to content stream. Maintain active viewing for 15 seconds to validate your reward token.");
+            alert("Launching stream tracker. Maintain active focus on viewport for 15 seconds to sync rewards.");
             setTimeout(() => {
-                if (currentUser) {
-                    database.ref('users/' + currentUser.uid + '/gems').transaction((gems) => {
-                        return (gems || 0) + 2;
-                    });
-                    alert("Transaction confirmed! +2 Gems have been credited to your persistent cloud storage account.");
+                if (sessionUser) {
+                    let currentGems = parseInt(localStorage.getItem('vortex_gems_' + sessionUser)) || 0;
+                    currentGems += 2;
+                    localStorage.setItem('vortex_gems_' + sessionUser, currentGems.toString());
+                    document.getElementById('user-gems').innerText = currentGems;
+                    alert("System Synced! +2 Gems credited permanently to your profile memory bank.");
                 }
             }, 15000);
         }
 
-        // Write Operations: Deploy Media Node directly to Firebase Server
+        // Write Operations: Save new data nodes permanently onto localStorage array
         function adminAddVideo() {
-            const title = document.getElementById('admin-video-title').value;
-            const url = document.getElementById('admin-video-url').value;
-            if(!title || !url) return alert("Error: Content fields cannot remain empty.");
+            const title = document.getElementById('admin-video-title').value.trim();
+            const url = document.getElementById('admin-video-url').value.trim();
+            
+            if(!title || !url) {
+                alert("Error: Deployment matrices cannot process empty field values.");
+                return;
+            }
 
-            database.ref('vortex_videos/').push({
-                title: title,
-                url: url
-            }).then(() => {
-                alert("Data deployment successful. Media parameters locked onto database cloud store.");
-                document.getElementById('admin-video-title').value = "";
-                document.getElementById('admin-video-url').value = "";
+            let existingVideos = JSON.parse(localStorage.getItem('vortex_videos_array')) || [];
+            existingVideos.push({ title: title, url: url });
+            localStorage.setItem('vortex_videos_array', JSON.stringify(existingVideos));
+
+            alert("Content block deployed onto system node registry.");
+            document.getElementById('admin-video-title').value = "";
+            document.getElementById('admin-video-url').value = "";
+            
+            loadStoredVideos();
+        }
+
+        // Read and Render operations engine
+        function loadStoredVideos() {
+            const list = document.getElementById('videos-list');
+            list.innerHTML = "";
+            
+            let videos = JSON.parse(localStorage.getItem('vortex_videos_array')) || [];
+            
+            if(videos.length === 0) {
+                list.innerHTML = "<p style='color:var(--text-gray); font-style:italic;'>The media index is currently empty. Check back soon for deployments.</p>";
+                return;
+            }
+
+            videos.forEach((video) => {
+                list.innerHTML += `
+                    <div class="video-card">
+                        <div>
+                            <h4>${video.title}</h4>
+                            <a href="${video.url}" target="_blank" style="color:var(--electric-blue); text-decoration:none; font-size:14px; font-weight:600;">Launch Video Asset →</a>
+                        </div>
+                        <button class="btn-watch" onclick="watchVideoSimulator()">Claim Reward (+2 Gems)</button>
+                    </div>`;
             });
         }
 
-        // Realtime View Engine: Listen to Server Nodes and Auto-Render UI elements
-        function loadAdminVideos() {
-            database.ref('vortex_videos/').on('value', (snapshot) => {
-                const list = document.getElementById('videos-list');
-                list.innerHTML = ""; 
-                
-                if(!snapshot.exists()) {
-                    list.innerHTML = "<p style='color:var(--text-gray); font-style:italic;'>The media index is currently empty. Check back soon for deployments.</p>";
-                    return;
-                }
-
-                snapshot.forEach((child) => {
-                    let video = child.val();
-                    list.innerHTML += `
-                        <div class="video-card">
-                            <div>
-                                <h4>${video.title}</h4>
-                                <a href="${video.url}" target="_blank" style="color:var(--electric-blue); text-decoration:none; font-size:14px; font-weight:600;">Launch Video Asset →</a>
-                            </div>
-                            <button class="btn-watch" onclick="watchVideoSimulator()">Claim Reward (+2 Gems)</button>
-                        </div>`;
-                });
-            });
-        }
-
-        // Page Router Engine
+        // Simple Tab routing systems toggle 
         function showPage(pageId) {
             document.getElementById('dashboard-page').style.display = (pageId === 'dashboard') ? 'block' : 'none';
             document.getElementById('videos-page').style.display = (pageId === 'videos') ? 'block' : 'none';
